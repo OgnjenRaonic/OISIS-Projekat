@@ -60,6 +60,9 @@ public static class LocalizationManager
         ["ColPrice"] = ("Cena", "Price"),
         ["ColYear"] = ("Godina izdanja", "Publication Year"),
         ["ColGenre"] = ("Žanr", "Genre"),
+        ["ColCardNumber"] = ("Broj članske karte", "Membership Card"),
+        ["ColAddress"] = ("Adresa", "Address"),
+        ["ColStatus"] = ("Status", "Status"),
 
         // Dugmad i dijalog za brisanje
         ["BtnConfirm"] = ("Potvrdi", "Confirm"),

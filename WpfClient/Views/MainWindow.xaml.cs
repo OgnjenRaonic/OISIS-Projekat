@@ -101,6 +101,9 @@ public partial class MainWindow : Window
         _autoriPage = 1;
         _knjigePage = 1;
         ApplySearchAndSort();
+
+        _posetiociStrana = 1;
+        PrikaziPosetioce();
     }
 
     private void BindAutoriPage()
@@ -207,6 +210,8 @@ public partial class MainWindow : Window
             dgKnjige.Columns[3].Header = LocalizationManager.Get("ColYear");
             dgKnjige.Columns[4].Header = LocalizationManager.Get("ColGenre");
         }
+
+        PrevediTabeluPosetilaca();
 
         btnPrevPage.Content = LocalizationManager.Get("PrevPage");
         btnNextPage.Content = LocalizationManager.Get("NextPage");
@@ -636,7 +641,11 @@ public partial class MainWindow : Window
     // --- PAGINACIJA (do 16 entiteta po strani) ---
     private void UpdatePaginationControls()
     {
-        if (mainTabControl.SelectedItem == tabAutori)
+        if (mainTabControl.SelectedItem == tabPosetioci)
+        {
+            AzurirajPaginacijuPosetilaca();
+        }
+        else if (mainTabControl.SelectedItem == tabAutori)
         {
             int totalPages = Math.Max(1, (int)Math.Ceiling(_filteredAutori.Count / (double)PageSize));
             txtPageInfo.Text = LocalizationManager.Get("PageFormat", _autoriPage, totalPages);
@@ -654,7 +663,11 @@ public partial class MainWindow : Window
 
     private void BtnPrevPage_Click(object sender, RoutedEventArgs e)
     {
-        if (mainTabControl.SelectedItem == tabAutori && _autoriPage > 1)
+        if (mainTabControl.SelectedItem == tabPosetioci)
+        {
+            PrethodnaStranaPosetilaca();
+        }
+        else if (mainTabControl.SelectedItem == tabAutori && _autoriPage > 1)
         {
             _autoriPage--;
             BindAutoriPage();
@@ -669,7 +682,11 @@ public partial class MainWindow : Window
 
     private void BtnNextPage_Click(object sender, RoutedEventArgs e)
     {
-        if (mainTabControl.SelectedItem == tabAutori)
+        if (mainTabControl.SelectedItem == tabPosetioci)
+        {
+            SledecaStranaPosetilaca();
+        }
+        else if (mainTabControl.SelectedItem == tabAutori)
         {
             int totalPages = Math.Max(1, (int)Math.Ceiling(_filteredAutori.Count / (double)PageSize));
             if (_autoriPage < totalPages)

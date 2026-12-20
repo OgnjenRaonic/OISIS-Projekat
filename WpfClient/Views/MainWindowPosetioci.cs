@@ -1,4 +1,6 @@
+using Core.Models;
 using Core.Services;
+using WpfClient.Utils;
 
 namespace WpfClient.Views;
 
@@ -9,4 +11,83 @@ public partial class MainWindow
     private readonly PosetilacService _posetilacService;
     private readonly KupovinaService _kupovinaService;
     private readonly IzdavacService _izdavacService;
+
+    // trenutna strana u tabeli posetilaca (paginacija, 16 po strani)
+    private int _posetiociStrana = 1;
+
+    // ===================== #prikaz_posetilaca =====================
+
+    // Puni tabelu posetilaca, ali samo onima koji staju na trenutnu stranu
+    private void PrikaziPosetioce()
+    {
+        List<Posetilac> svi = _posetilacService.GetAll();
+
+        int brojStrana = BrojStranaPosetilaca();
+        if (_posetiociStrana > brojStrana)
+        {
+            _posetiociStrana = brojStrana;
+        }
+
+        List<Posetilac> naStrani = new List<Posetilac>();
+        int pocetak = (_posetiociStrana - 1) * PageSize;
+        for (int i = pocetak; i < svi.Count && i < pocetak + PageSize; i++)
+        {
+            naStrani.Add(svi[i]);
+        }
+
+        dgPosetioci.ItemsSource = naStrani;
+        AzurirajPaginacijuPosetilaca();
+    }
+
+    private int BrojStranaPosetilaca()
+    {
+        int brojPosetilaca = _posetilacService.GetAll().Count;
+        int brojStrana = (brojPosetilaca + PageSize - 1) / PageSize;
+        if (brojStrana < 1)
+        {
+            brojStrana = 1;
+        }
+        return brojStrana;
+    }
+
+    private void AzurirajPaginacijuPosetilaca()
+    {
+        if (mainTabControl.SelectedItem != tabPosetioci)
+        {
+            return;
+        }
+
+        int brojStrana = BrojStranaPosetilaca();
+        txtPageInfo.Text = LocalizationManager.Get("PageFormat", _posetiociStrana, brojStrana);
+        btnPrevPage.IsEnabled = _posetiociStrana > 1;
+        btnNextPage.IsEnabled = _posetiociStrana < brojStrana;
+    }
+
+    private void PrethodnaStranaPosetilaca()
+    {
+        if (_posetiociStrana > 1)
+        {
+            _posetiociStrana--;
+            PrikaziPosetioce();
+        }
+    }
+
+    private void SledecaStranaPosetilaca()
+    {
+        if (_posetiociStrana < BrojStranaPosetilaca())
+        {
+            _posetiociStrana++;
+            PrikaziPosetioce();
+        }
+    }
+
+    // Prevodi zaglavlja kolona u tabeli posetilaca (#lokalizacija)
+    private void PrevediTabeluPosetilaca()
+    {
+        dgPosetioci.Columns[0].Header = LocalizationManager.Get("ColCardNumber");
+        dgPosetioci.Columns[1].Header = LocalizationManager.Get("ColFirstName");
+        dgPosetioci.Columns[2].Header = LocalizationManager.Get("ColLastName");
+        dgPosetioci.Columns[3].Header = LocalizationManager.Get("ColAddress");
+        dgPosetioci.Columns[4].Header = LocalizationManager.Get("ColStatus");
+    }
 }
