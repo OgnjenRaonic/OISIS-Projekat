@@ -11,7 +11,7 @@ Informacioni sistem uprave sajma knjiga – desktop aplikacija za referenta sajm
 
 ## Raspodela posla
 
-### Student 1 – (ime i prezime, broj indeksa)
+### Student 1 – (Ognjen Raonić, RA204-2022)
 
 Domaći zadatak 1:
 
@@ -20,7 +20,13 @@ Domaći zadatak 1:
 - servisi: `PosetilacService`, `KupovinaService`, `IzdavacService`
 - 8.1–8.4: dodavanje, izmena, brisanje i prikaz posetilaca, kupovina i izdavača u konzoli (`ConsoleClient`)
 
-### Student 2 – (ime i prezime, broj indeksa)
+### Student 2 – (Jelena Jokšić, RA20-2022)
 
-- model podataka: `Autor`, `Knjiga`, `Adresa`
-- (dopuniti)
+Domaći zadatak 2:
+
+- model podataka: `Autor`, `Knjiga`, `Adresa` (`Models`)
+- prikazi: `DodajAutora`, `DodajKnjigu`, ,`IzmeniAutora`, `IzmeniKnjigu` (`Views`)
+- update: `LocalizationManager` (`Utils`)
+- servisi: `AdresaService`, `AutorService`, `KnjigaService` (`Services`)
+- liste: `AdresaDAO`, `AutorDAO`, `KnjigaDAO` (`DAO`)
+- implementacija i poziv svih elemenata u `MainWindow` (`WpfClient`)
