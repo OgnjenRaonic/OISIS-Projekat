@@ -30,4 +30,6 @@ public class AutorService
     {
         _autorDao.Delete(id);
     }
+
+    public void Save() => _autorDao.Save();
 }

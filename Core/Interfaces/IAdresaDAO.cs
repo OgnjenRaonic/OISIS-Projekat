@@ -12,4 +12,6 @@ public interface IAdresaDao
     void Update(Adresa adresa);
 
     void Delete(int id);
+
+    void Save();
 }

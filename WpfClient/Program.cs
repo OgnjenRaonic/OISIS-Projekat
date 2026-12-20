@@ -25,7 +25,7 @@ public static class Program
         var controller = new MainController(userService, adresaService, autorService, knjigaService);
 
         var app = new App();
-        // Kada u App.xaml dodate resurse (stilove i sl.), ovde pozovite app.InitializeComponent();
+        // poziv aplikacije
         app.Run(new MainWindow(controller));
     }
 }

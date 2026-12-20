@@ -1,52 +1,54 @@
-﻿using Core.Interfaces;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Core.Interfaces;
 using Core.Models;
+using Core.Utils;
 
 namespace Core.DAO;
 
 public class AdresaDao : IAdresaDao
 {
-    private readonly List<Adresa> _adrese = new();
+    private readonly string _putanja = Serijalizacija.Putanja("adrese.json");
+    private readonly List<Adresa> _adrese;
 
-    public Adresa? GetById(int id)
+    public AdresaDao()
     {
-        return _adrese.FirstOrDefault(a => a.Id == id);
+        _adrese = Serijalizacija.Ucitaj<Adresa>(_putanja);
     }
 
-    public List<Adresa> GetAll()
-    {
-        return _adrese.ToList();
-    }
+    public List<Adresa> GetAll() => _adrese;
+
+    public Adresa? GetById(int id) => _adrese.FirstOrDefault(a => a.Id == id);
 
     public void Add(Adresa adresa)
     {
-        if (adresa.Id <= 0 ||
-            _adrese.Any(a => a.Id == adresa.Id))
-        {
-            adresa.Id = _adrese.Count == 0
-                ? 1
-                : _adrese.Max(a => a.Id) + 1;
-        }
-
+        adresa.Id = _adrese.Count > 0 ? _adrese.Max(a => a.Id) + 1 : 1;
         _adrese.Add(adresa);
+        Save();
     }
 
     public void Update(Adresa adresa)
     {
         int index = _adrese.FindIndex(a => a.Id == adresa.Id);
-
-        if (index >= 0)
+        if (index != -1)
         {
             _adrese[index] = adresa;
+            Save();
         }
     }
 
     public void Delete(int id)
     {
-        Adresa? adresa = GetById(id);
-
+        var adresa = GetById(id);
         if (adresa != null)
         {
             _adrese.Remove(adresa);
+            Save();
         }
+    }
+
+    public void Save()
+    {
+        Serijalizacija.Sacuvaj(_adrese, _putanja);
     }
 }

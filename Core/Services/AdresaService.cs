@@ -1,5 +1,6 @@
 ﻿using Core.Interfaces;
 using Core.Models;
+using Core.DAO;
 
 namespace Core.Services;
 
@@ -30,4 +31,7 @@ public class AdresaService
     {
         _adresaDao.Delete(id);
     }
+
+    public void Save() => _adresaDao.Save();
+
 }

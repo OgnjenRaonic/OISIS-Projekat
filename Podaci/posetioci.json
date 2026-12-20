@@ -1,0 +1,27 @@
+[
+  {
+    "Id": 1,
+    "Ime": "Ognjen",
+    "Prezime": "Raonic",
+    "DatumRodjenja": "2004-01-19T00:00:00",
+    "Adresa": {
+      "Id": 0,
+      "Ulica": "Ive Andrica 13",
+      "Broj": "34",
+      "Grad": "Novi Sad",
+      "Drzava": "Srbija"
+    },
+    "KontaktTelefon": "785939582",
+    "Email": "ognjenraonic@gmail.com",
+    "BrojClanskeKarte": "sk-4-2022",
+    "TrenutnaGodinaClanstva": 2023,
+    "Status": 0,
+    "ProsecnaOcena": 0,
+    "KupovinaIds": [],
+    "ListaZeljaIds": [
+      1,
+      45,
+      545
+    ]
+  }
+]

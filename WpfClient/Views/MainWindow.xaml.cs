@@ -1,6 +1,7 @@
 using Core.DAO;
 using Core.Models;
 using Core.Services;
+using Core.Utils;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -681,7 +682,19 @@ public partial class MainWindow : Window
 
     // --- MENU BAR ---
     private void MenuNew_Click(object sender, RoutedEventArgs e) => ToolbarAdd_Click(sender, e);
-    private void MenuSave_Click(object sender, RoutedEventArgs e) => MessageBox.Show(this, LocalizationManager.Get("SavedMessage"), LocalizationManager.Get("MenuSave"), MessageBoxButton.OK, MessageBoxImage.Information);
+    private void MenuSave_Click(object sender, RoutedEventArgs e)
+    {
+        _adresaService.Save();
+        _autorService.Save();
+        _knjigaService.Save();
+
+        MessageBox.Show(
+            this,
+            LocalizationManager.Get("SavedMessage"),
+            LocalizationManager.Get("MenuSave"),
+            MessageBoxButton.OK,
+            MessageBoxImage.Information);
+    }
     private void MenuClose_Click(object sender, RoutedEventArgs e) => Close();
     private void MenuEdit_Click(object sender, RoutedEventArgs e) => ToolbarEdit_Click(sender, e);
     private void MenuDelete_Click(object sender, RoutedEventArgs e) => ToolbarDelete_Click(sender, e);
@@ -691,7 +704,6 @@ public partial class MainWindow : Window
     private void TabAutori_Click(object sender, RoutedEventArgs e) => mainTabControl.SelectedItem = tabAutori;
     private void TabKnjige_Click(object sender, RoutedEventArgs e) => mainTabControl.SelectedItem = tabKnjige;
     private void MenuIzdavaci_Click(object sender, RoutedEventArgs e) => MessageBox.Show(this, LocalizationManager.Get("TabPublishers"), LocalizationManager.Get("TabPublishers"), MessageBoxButton.OK, MessageBoxImage.Information);
-
     private void DgAutori_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
         if (dgAutori.SelectedItem is Autor)

@@ -12,4 +12,6 @@ public interface IAutorDao
     void Update(Autor autor);
 
     void Delete(int id);
+
+    void Save();
 }

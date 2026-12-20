@@ -12,4 +12,6 @@ public interface IKnjigaDao
     void Update(Knjiga knjiga);
 
     void Delete(int id);
+
+    void Save();
 }

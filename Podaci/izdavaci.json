@@ -1,0 +1,14 @@
+[
+  {
+    "Id": 1,
+    "Sifra": "674912",
+    "Naziv": "Laguna",
+    "SefId": 0,
+    "AutorIds": [
+      1
+    ],
+    "KnjigaIds": [
+      657241
+    ]
+  }
+]

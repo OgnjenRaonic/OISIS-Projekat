@@ -30,4 +30,6 @@ public class KnjigaService
     {
         _knjigaDao.Delete(id);
     }
+
+    public void Save() => _knjigaDao.Save();
 }
