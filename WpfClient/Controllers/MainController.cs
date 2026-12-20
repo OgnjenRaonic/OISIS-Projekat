@@ -8,16 +8,26 @@ public class MainController
 {
     private readonly UserService _userService;
     public UserService UserService { get; }
-    public AdresaService AdresaService { get; } 
+    public AdresaService AdresaService { get; }
     public AutorService AutorService { get; }
     public KnjigaService KnjigaService { get; }
 
-    public MainController(UserService userService, AdresaService adresaService, AutorService autorService, KnjigaService knjigaService)
+    // servisi studenta 1 (posetioci, kupovine, izdavaci)
+    public PosetilacService PosetilacService { get; }
+    public KupovinaService KupovinaService { get; }
+    public IzdavacService IzdavacService { get; }
+
+    public MainController(UserService userService, AdresaService adresaService, AutorService autorService, KnjigaService knjigaService,
+                          PosetilacService posetilacService, KupovinaService kupovinaService, IzdavacService izdavacService)
     {
         _userService = userService;
+        UserService = userService;
         AdresaService = adresaService;
         AutorService = autorService;
-        KnjigaService = knjigaService;  
+        KnjigaService = knjigaService;
+        PosetilacService = posetilacService;
+        KupovinaService = kupovinaService;
+        IzdavacService = izdavacService;
     }
 
     public List<Autor> GetAllAutore() => AutorService.GetAll();

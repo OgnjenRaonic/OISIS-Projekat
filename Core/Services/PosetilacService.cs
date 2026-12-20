@@ -37,6 +37,12 @@ public class PosetilacService
         _posetilacDao.Update(posetilac);
     }
 
+    // cuva trenutno stanje u fajl (koristi se za File -> Save)
+    public void Sacuvaj()
+    {
+        _posetilacDao.Sacuvaj();
+    }
+
     // Brise posetioca, a zajedno sa njim i sve njegove kupovine
     public void Delete(int id)
     {

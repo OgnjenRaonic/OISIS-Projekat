@@ -46,6 +46,13 @@ public partial class MainWindow : Window
         _autorService = new AutorService(new AutorDao());
         _knjigaService = new KnjigaService(new KnjigaDao());
 
+        // servisi studenta 1 (kada se prozor pravi bez kontrolera)
+        PosetilacDao posetilacDao = new PosetilacDao();
+        KupovinaDao kupovinaDao = new KupovinaDao();
+        _posetilacService = new PosetilacService(posetilacDao, kupovinaDao);
+        _kupovinaService = new KupovinaService(kupovinaDao, posetilacDao);
+        _izdavacService = new IzdavacService(new IzdavacDao());
+
         _timer = new DispatcherTimer();
         SetupTimer();
 
@@ -58,6 +65,9 @@ public partial class MainWindow : Window
         _adresaService = controller.AdresaService;
         _autorService = controller.AutorService;
         _knjigaService = controller.KnjigaService;
+        _posetilacService = controller.PosetilacService;
+        _kupovinaService = controller.KupovinaService;
+        _izdavacService = controller.IzdavacService;
     }
 
     private void SetupTimer()
@@ -687,6 +697,9 @@ public partial class MainWindow : Window
         _adresaService.Save();
         _autorService.Save();
         _knjigaService.Save();
+        _posetilacService.Sacuvaj();
+        _kupovinaService.Sacuvaj();
+        _izdavacService.Sacuvaj();
 
         MessageBox.Show(
             this,

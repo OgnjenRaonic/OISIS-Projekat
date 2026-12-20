@@ -34,6 +34,12 @@ public class IzdavacService
         _izdavacDao.Update(izdavac);
     }
 
+    // cuva trenutno stanje u fajl (koristi se za File -> Save)
+    public void Sacuvaj()
+    {
+        _izdavacDao.Sacuvaj();
+    }
+
     public void Delete(int id)
     {
         _izdavacDao.Delete(id);

@@ -53,6 +53,12 @@ public class KupovinaService
         }
     }
 
+    // cuva trenutno stanje u fajl (koristi se za File -> Save)
+    public void Sacuvaj()
+    {
+        _kupovinaDao.Sacuvaj();
+    }
+
     // Brise kupovinu i uklanja je iz liste kupovina posetioca
     public void Delete(int id)
     {

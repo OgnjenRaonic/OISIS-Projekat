@@ -22,7 +22,18 @@ public static class Program
         var autorService = new AutorService(autorDao); 
         var knjigaService = new KnjigaService(knjigaDao);
 
-        var controller = new MainController(userService, adresaService, autorService, knjigaService);
+        // posetioci, kupovine i izdavaci (student 1)
+        // isti posetilacDao koriste oba servisa, da bi radili nad istom listom
+        IPosetilacDao posetilacDao = new PosetilacDao();
+        IKupovinaDao kupovinaDao = new KupovinaDao();
+        IIzdavacDao izdavacDao = new IzdavacDao();
+
+        PosetilacService posetilacService = new PosetilacService(posetilacDao, kupovinaDao);
+        KupovinaService kupovinaService = new KupovinaService(kupovinaDao, posetilacDao);
+        IzdavacService izdavacService = new IzdavacService(izdavacDao);
+
+        var controller = new MainController(userService, adresaService, autorService, knjigaService,
+                                            posetilacService, kupovinaService, izdavacService);
 
         var app = new App();
         // poziv aplikacije
