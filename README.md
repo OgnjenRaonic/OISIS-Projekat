@@ -20,6 +20,16 @@ Domaći zadatak 1:
 - servisi: `PosetilacService`, `KupovinaService`, `IzdavacService`
 - 8.1–8.4: dodavanje, izmena, brisanje i prikaz posetilaca, kupovina i izdavača u konzoli (`ConsoleClient`)
 
+Domaći zadatak 2 (kod je u `WpfClient/Views/MainWindowPosetioci.cs` – deo klase `MainWindow`):
+
+- `#prikaz_posetilaca` – tabela posetilaca na tabu Posetioci (broj članske karte, ime, prezime, adresa, status), paginacija 16 po strani
+- `#dodavanje_posetioca` – modalni dijalog `DodajPosetiocaWindow`, dugme Potvrdi je aktivno tek kad su svi podaci ispravni (provera u `PosetilacService.ProveriPodatke`)
+- `#izmena_posetioca` – dijalog `IzmeniPosetiocaWindow` sa tabovima Informacije, Kupljene (prosečna ocena i ukupna potrošnja) i Želje; otvara se i dvoklikom na red
+- `#brisanje_posetioca` – brisanje uz potvrdu Da/Ne, brišu se i sve kupovine posetioca
+- `#menu_bar` – ikonice na svim stavkama menija, File → Open → Izdavači otvara `IzdavaciWindow`, Help → About (verzija, opis, biografije autora)
+- `#dodavanje_knjige`, `#izmena_knjige` – izbor izdavača u dijalozima za knjigu, broj strana u izmeni knjige (`IzdavacService.PostaviIzdavacaKnjige`)
+- povezani servisi posetilaca, kupovina i izdavača sa WPF aplikacijom (`MainController`, `Program.cs`), File → Save čuva i njihove datoteke
+
 ### Student 2 – (Jelena Jokšić, RA20-2022)
 
 Domaći zadatak 2:
