@@ -223,7 +223,11 @@ public partial class MainWindow : Window
     // --- DODAVANJE (#dodavanje_autora, #dodavanje_knjige) ---
     private void ToolbarAdd_Click(object sender, RoutedEventArgs e)
     {
-        if (mainTabControl.SelectedItem == tabAutori)
+        if (mainTabControl.SelectedItem == tabPosetioci)
+        {
+            DodajPosetioca();
+        }
+        else if (mainTabControl.SelectedItem == tabAutori)
         {
             AddAutorDialog();
         }

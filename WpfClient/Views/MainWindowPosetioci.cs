@@ -81,6 +81,24 @@ public partial class MainWindow
         }
     }
 
+    // ===================== #dodavanje_posetioca =====================
+
+    private void DodajPosetioca()
+    {
+        DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(_posetilacService);
+        dijalog.Owner = this;
+
+        // ShowDialog: prozor je modalan, glavni prozor ceka dok se on ne zatvori
+        if (dijalog.ShowDialog() == true && dijalog.NoviPosetilac != null)
+        {
+            _posetilacService.Add(dijalog.NoviPosetilac);
+
+            // idemo na poslednju stranu, da se odmah vidi novi posetilac
+            _posetiociStrana = BrojStranaPosetilaca();
+            PrikaziPosetioce();
+        }
+    }
+
     // Prevodi zaglavlja kolona u tabeli posetilaca (#lokalizacija)
     private void PrevediTabeluPosetilaca()
     {

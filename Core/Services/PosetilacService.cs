@@ -1,5 +1,6 @@
 using Core.Interfaces;
 using Core.Models;
+using Core.Utils;
 
 namespace Core.Services;
 
@@ -56,6 +57,55 @@ public class PosetilacService
         }
 
         _posetilacDao.Delete(id);
+    }
+
+    // Proverava sve podatke posetioca.
+    // Vraca poruku o prvoj gresci, ili "" ako je sve ispravno.
+    // preskociId: ID posetioca koji se menja (0 kod dodavanja), da se ne poredi sam sa sobom.
+    public string ProveriPodatke(Posetilac posetilac, int preskociId)
+    {
+        if (posetilac.BrojClanskeKarte == "")
+        {
+            return "Unesite broj članske karte.";
+        }
+        if (PostojiBrojClanskeKarte(posetilac.BrojClanskeKarte, preskociId))
+        {
+            return "Posetilac sa tim brojem članske karte već postoji.";
+        }
+        if (posetilac.Ime == "")
+        {
+            return "Unesite ime.";
+        }
+        if (posetilac.Prezime == "")
+        {
+            return "Unesite prezime.";
+        }
+        if (posetilac.DatumRodjenja == DateTime.MinValue)
+        {
+            return "Izaberite datum rođenja.";
+        }
+        if (posetilac.DatumRodjenja > DateTime.Today)
+        {
+            return "Datum rođenja ne može biti u budućnosti.";
+        }
+        if (!Provera.JeIspravanTelefon(posetilac.KontaktTelefon))
+        {
+            return "Telefon sme da sadrži samo cifre i + - / i mora imati bar 6 cifara.";
+        }
+        if (!Provera.JeIspravanEmail(posetilac.Email))
+        {
+            return "Neispravan e-mejl (primer: marko@gmail.com).";
+        }
+        if (posetilac.Adresa.Ulica == "" || posetilac.Adresa.Broj == "" ||
+            posetilac.Adresa.Grad == "" || posetilac.Adresa.Drzava == "")
+        {
+            return "Popunite celu adresu (ulica, broj, grad, država).";
+        }
+        if (posetilac.TrenutnaGodinaClanstva < 1900 || posetilac.TrenutnaGodinaClanstva > DateTime.Today.Year)
+        {
+            return "Godina članstva mora biti broj od 1900 do " + DateTime.Today.Year + ".";
+        }
+        return "";
     }
 
     // Proverava da li vec postoji posetilac sa datim brojem clanske karte.
