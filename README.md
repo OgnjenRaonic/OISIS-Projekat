@@ -30,6 +30,12 @@ Domaći zadatak 2 (kod je u `WpfClient/Views/MainWindowPosetioci.cs` – deo kla
 - `#dodavanje_knjige`, `#izmena_knjige` – izbor izdavača u dijalozima za knjigu, broj strana u izmeni knjige (`IzdavacService.PostaviIzdavacaKnjige`)
 - povezani servisi posetilaca, kupovina i izdavača sa WPF aplikacijom (`MainController`, `Program.cs`), File → Save čuva i njihove datoteke
 
+MVC, Observer i DTO (po uzoru na `MVCExample` sa vežbi), za posetioce, kupovine i izdavače:
+
+- **Observer** – `Core/Observer/IObserver.cs` i `Subject.cs`; `PosetilacDao`, `KupovinaDao` i `IzdavacDao` imaju svoj `Subject` i posle svakog dodavanja, izmene i brisanja pozivaju `NotifyObservers()`; glavni prozor je posmatrač (`MainWindow : IObserver`) i u `Update()` sam osveži tabelu posetilaca
+- **Controller** – `WpfClient/Controllers/PosetilacController`, `KupovinaController`, `IzdavacController`; prozori rade samo preko kontrolera (View → Controller → Service → DAO)
+- **DTO** – `WpfClient/DTO/PosetilacDTO` (`INotifyPropertyChanged`, `Binding` u dijalozima, `ToPosetilac()`), `KupovinaDTO` (tab Kupljene), `IzdavacDTO` (prozor Izdavači); tabela posetilaca je vezana na `ObservableCollection<PosetilacDTO>`
+
 ### Student 2 – (Jelena Jokšić, RA20-2022)
 
 Domaći zadatak 2:
