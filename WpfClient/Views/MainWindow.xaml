@@ -10,27 +10,80 @@
     <DockPanel LastChildFill="True">
         <!-- Menu Bar -->
         <Menu DockPanel.Dock="Top">
+            <!-- Ikonice u meniju su znakovi iz fonta "Segoe MDL2 Assets" koji dolazi uz Windows -->
+            <Menu.Resources>
+                <Style x:Key="Ikonica" TargetType="TextBlock">
+                    <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+                    <Setter Property="FontSize" Value="14"/>
+                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                </Style>
+            </Menu.Resources>
+
             <MenuItem x:Name="menuFile" Header="_File">
-                <MenuItem x:Name="menuNew" Header="_New" InputGestureText="Ctrl+N" Click="MenuNew_Click"/>
-                <MenuItem x:Name="menuSave" Header="_Save" InputGestureText="Ctrl+S" Click="MenuSave_Click"/>
-                <Separator/>
-                <MenuItem x:Name="menuOpen" Header="_Open">
-                    <MenuItem Header="Posetioci" Click="TabPosetioci_Click"/>
-                    <MenuItem Header="Autori" Click="TabAutori_Click"/>
-                    <MenuItem Header="Knjige" Click="TabKnjige_Click"/>
-                    <MenuItem x:Name="menuIzdavaci" Header="Izdavači" Click="MenuIzdavaci_Click"/>
+                <MenuItem x:Name="menuNew" Header="_New" InputGestureText="Ctrl+N" Click="MenuNew_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource Ikonica}" Text="&#xE710;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="menuSave" Header="_Save" InputGestureText="Ctrl+S" Click="MenuSave_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource Ikonica}" Text="&#xE74E;"/>
+                    </MenuItem.Icon>
                 </MenuItem>
                 <Separator/>
-                <MenuItem x:Name="menuClose" Header="_Close" InputGestureText="Ctrl+C" Click="MenuClose_Click"/>
+                <MenuItem x:Name="menuOpen" Header="_Open">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource Ikonica}" Text="&#xE8E5;"/>
+                    </MenuItem.Icon>
+                    <MenuItem x:Name="menuOpenPosetioci" Header="Posetioci" Click="TabPosetioci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource Ikonica}" Text="&#xE716;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem x:Name="menuOpenAutori" Header="Autori" Click="TabAutori_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource Ikonica}" Text="&#xE77B;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem x:Name="menuOpenKnjige" Header="Knjige" Click="TabKnjige_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource Ikonica}" Text="&#xE8F1;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem x:Name="menuIzdavaci" Header="Izdavači" Click="MenuIzdavaci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource Ikonica}" Text="&#xE825;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <Separator/>
+                <MenuItem x:Name="menuClose" Header="_Close" InputGestureText="Ctrl+C" Click="MenuClose_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource Ikonica}" Text="&#xE8BB;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
 
             <MenuItem x:Name="menuEdit" Header="_Edit">
-                <MenuItem Header="_Edit" InputGestureText="Ctrl+E" Click="MenuEdit_Click"/>
-                <MenuItem x:Name="menuDelete" Header="_Delete" InputGestureText="Ctrl+Del" Click="MenuDelete_Click"/>
+                <MenuItem x:Name="menuEditItem" Header="_Edit" InputGestureText="Ctrl+E" Click="MenuEdit_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource Ikonica}" Text="&#xE70F;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="menuDelete" Header="_Delete" InputGestureText="Ctrl+Del" Click="MenuDelete_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource Ikonica}" Text="&#xE74D;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
 
             <MenuItem x:Name="menuHelp" Header="_Help">
-                <MenuItem x:Name="menuAbout" Header="_About" Click="MenuAbout_Click"/>
+                <MenuItem x:Name="menuAbout" Header="_About" Click="MenuAbout_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource Ikonica}" Text="&#xE946;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
 
             <MenuItem x:Name="menuLanguage" Header="_Jezik">

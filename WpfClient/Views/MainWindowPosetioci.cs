@@ -161,6 +161,40 @@ public partial class MainWindow
         }
     }
 
+    // ===================== #menu_bar =====================
+
+    // File -> Open -> Izdavaci: otvara prozor sa svim izdavacima
+    private void OtvoriIzdavace()
+    {
+        IzdavaciWindow prozor = new IzdavaciWindow(_izdavacService, _autorService);
+        prozor.Owner = this;
+        prozor.ShowDialog();
+    }
+
+    // Help -> About: verzija, kratak opis aplikacije i biografije autora
+    private void PrikaziOAplikaciji()
+    {
+        string tekst = LocalizationManager.Get("AboutVersion") + "\n\n"
+                       + LocalizationManager.Get("AboutDescription") + "\n\n"
+                       + LocalizationManager.Get("AboutAuthors") + "\n"
+                       + LocalizationManager.Get("AboutStudent1") + "\n\n"
+                       + LocalizationManager.Get("AboutStudent2");
+
+        // iz naslova "_O aplikaciji" brisemo donju crtu (ona sluzi samo za meni)
+        string naslov = LocalizationManager.Get("MenuAbout").Replace("_", "");
+
+        MessageBox.Show(this, tekst, naslov, MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    // Prevodi stavke menija koje nisu prevedene u ApplyLocalization (#lokalizacija)
+    private void PrevediMeni()
+    {
+        menuEditItem.Header = LocalizationManager.Get("MenuEdit");
+        menuOpenPosetioci.Header = LocalizationManager.Get("TabVisitors");
+        menuOpenAutori.Header = LocalizationManager.Get("TabAuthors");
+        menuOpenKnjige.Header = LocalizationManager.Get("TabBooks");
+    }
+
     // Prevodi zaglavlja kolona u tabeli posetilaca (#lokalizacija)
     private void PrevediTabeluPosetilaca()
     {

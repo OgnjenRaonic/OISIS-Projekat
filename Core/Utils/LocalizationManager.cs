@@ -77,7 +77,25 @@ public static class LocalizationManager
         ["DeleteVisitorTitle"] = ("Brisanje posetioca", "Delete Visitor"),
         ["DeleteVisitorConfirm"] = ("Da li ste sigurni da želite da obrišete posetioca \"{0}\"?\nBiće obrisane i sve njegove kupovine.", "Are you sure you want to delete visitor \"{0}\"?\nAll of their purchases will be deleted too."),
         ["SavedMessage"] = ("Stanje sačuvano.", "State saved."),
-        ["AboutMessage"] = ("Sajam knjiga v1.0\nOISISI Projekat", "Book Fair v1.0\nOISISI Project")
+        ["AboutMessage"] = ("Sajam knjiga v1.0\nOISISI Projekat", "Book Fair v1.0\nOISISI Project"),
+
+        // Help -> About
+        ["AboutVersion"] = ("Sajam knjiga, verzija 1.0", "Book Fair, version 1.0"),
+        ["AboutDescription"] = ("Aplikacija za vođenje evidencije o posetiocima, kupovinama, knjigama, autorima i izdavačima na sajmu knjiga.",
+                                "An application for keeping records of visitors, purchases, books, authors and publishers at a book fair."),
+        ["AboutAuthors"] = ("Autori:", "Authors:"),
+        ["AboutStudent1"] = ("Ognjen Raonić (RA204-2022), Fakultet tehničkih nauka, Novi Sad.\nZaduženja na projektu: posetioci, kupovine, izdavači i meni aplikacije.",
+                             "Ognjen Raonić (RA204-2022), Faculty of Technical Sciences, Novi Sad.\nProject tasks: visitors, purchases, publishers and the application menu."),
+        ["AboutStudent2"] = ("Jelena Jokšić (RA20-2022), Fakultet tehničkih nauka, Novi Sad.\nZaduženja na projektu: autori, knjige, adrese, glavni prozor i toolbar.",
+                             "Jelena Jokšić (RA20-2022), Faculty of Technical Sciences, Novi Sad.\nProject tasks: authors, books, addresses, the main window and the toolbar."),
+
+        // Prozor za izdavace
+        ["ColCode"] = ("Šifra", "Code"),
+        ["ColName"] = ("Naziv", "Name"),
+        ["ColChief"] = ("Šef", "Chief"),
+        ["ColAuthorCount"] = ("Broj autora", "Number of authors"),
+        ["ColBookCount"] = ("Broj knjiga", "Number of books"),
+        ["BtnClose"] = ("Zatvori", "Close")
     };
 
     public static void SetLanguage(AppLanguage language)

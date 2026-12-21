@@ -212,6 +212,7 @@ public partial class MainWindow : Window
         }
 
         PrevediTabeluPosetilaca();
+        PrevediMeni();
 
         btnPrevPage.Content = LocalizationManager.Get("PrevPage");
         btnNextPage.Content = LocalizationManager.Get("NextPage");
@@ -740,12 +741,12 @@ public partial class MainWindow : Window
     private void MenuClose_Click(object sender, RoutedEventArgs e) => Close();
     private void MenuEdit_Click(object sender, RoutedEventArgs e) => ToolbarEdit_Click(sender, e);
     private void MenuDelete_Click(object sender, RoutedEventArgs e) => ToolbarDelete_Click(sender, e);
-    private void MenuAbout_Click(object sender, RoutedEventArgs e) => MessageBox.Show(this, LocalizationManager.Get("AboutMessage"), LocalizationManager.Get("MenuAbout"), MessageBoxButton.OK, MessageBoxImage.Information);
+    private void MenuAbout_Click(object sender, RoutedEventArgs e) => PrikaziOAplikaciji();
 
     private void TabPosetioci_Click(object sender, RoutedEventArgs e) => mainTabControl.SelectedItem = tabPosetioci;
     private void TabAutori_Click(object sender, RoutedEventArgs e) => mainTabControl.SelectedItem = tabAutori;
     private void TabKnjige_Click(object sender, RoutedEventArgs e) => mainTabControl.SelectedItem = tabKnjige;
-    private void MenuIzdavaci_Click(object sender, RoutedEventArgs e) => MessageBox.Show(this, LocalizationManager.Get("TabPublishers"), LocalizationManager.Get("TabPublishers"), MessageBoxButton.OK, MessageBoxImage.Information);
+    private void MenuIzdavaci_Click(object sender, RoutedEventArgs e) => OtvoriIzdavace();
     private void DgAutori_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
         if (dgAutori.SelectedItem is Autor)
