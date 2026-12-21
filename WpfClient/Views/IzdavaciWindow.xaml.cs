@@ -1,6 +1,7 @@
 using System.Windows;
 using Core.Models;
 using Core.Services;
+using WpfClient.Controllers;
 using WpfClient.Utils;
 
 namespace WpfClient.Views;
@@ -9,14 +10,14 @@ namespace WpfClient.Views;
 // Za sada prikazuje sve izdavace u tabeli.
 public partial class IzdavaciWindow : Window
 {
-    private readonly IzdavacService _izdavacService;
+    private readonly IzdavacController _izdavacController;
     private readonly AutorService _autorService;
 
-    public IzdavaciWindow(IzdavacService izdavacService, AutorService autorService)
+    public IzdavaciWindow(IzdavacController izdavacController, AutorService autorService)
     {
         InitializeComponent();
 
-        _izdavacService = izdavacService;
+        _izdavacController = izdavacController;
         _autorService = autorService;
 
         Prevedi();
@@ -28,7 +29,7 @@ public partial class IzdavaciWindow : Window
     {
         List<RedIzdavaca> redovi = new List<RedIzdavaca>();
 
-        foreach (Izdavac izdavac in _izdavacService.GetAll())
+        foreach (Izdavac izdavac in _izdavacController.GetAll())
         {
             RedIzdavaca red = new RedIzdavaca();
             red.Sifra = izdavac.Sifra;

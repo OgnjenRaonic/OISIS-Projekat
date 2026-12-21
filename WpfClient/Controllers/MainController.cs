@@ -12,10 +12,10 @@ public class MainController
     public AutorService AutorService { get; }
     public KnjigaService KnjigaService { get; }
 
-    // servisi studenta 1 (posetioci, kupovine, izdavaci)
-    public PosetilacService PosetilacService { get; }
-    public KupovinaService KupovinaService { get; }
-    public IzdavacService IzdavacService { get; }
+    // kontroleri studenta 1 (posetioci, kupovine, izdavaci)
+    public PosetilacController PosetilacController { get; }
+    public KupovinaController KupovinaController { get; }
+    public IzdavacController IzdavacController { get; }
 
     public MainController(UserService userService, AdresaService adresaService, AutorService autorService, KnjigaService knjigaService,
                           PosetilacService posetilacService, KupovinaService kupovinaService, IzdavacService izdavacService)
@@ -25,9 +25,9 @@ public class MainController
         AdresaService = adresaService;
         AutorService = autorService;
         KnjigaService = knjigaService;
-        PosetilacService = posetilacService;
-        KupovinaService = kupovinaService;
-        IzdavacService = izdavacService;
+        PosetilacController = new PosetilacController(posetilacService);
+        KupovinaController = new KupovinaController(kupovinaService);
+        IzdavacController = new IzdavacController(izdavacService);
     }
 
     public List<Autor> GetAllAutore() => AutorService.GetAll();

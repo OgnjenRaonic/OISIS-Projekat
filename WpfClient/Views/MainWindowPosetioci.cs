@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Input;
 using Core.Models;
 using Core.Observer;
-using Core.Services;
+using WpfClient.Controllers;
 using WpfClient.Utils;
 
 namespace WpfClient.Views;
@@ -12,9 +12,10 @@ namespace WpfClient.Views;
 // IObserver: glavni prozor je posmatrac - kad se posetioci promene, sam osvezi tabelu.
 public partial class MainWindow : IObserver
 {
-    private readonly PosetilacService _posetilacService;
-    private readonly KupovinaService _kupovinaService;
-    private readonly IzdavacService _izdavacService;
+    // MVC: prozor (View) radi samo preko kontrolera
+    private readonly PosetilacController _posetilacController;
+    private readonly KupovinaController _kupovinaController;
+    private readonly IzdavacController _izdavacController;
 
     // trenutna strana u tabeli posetilaca (paginacija, 16 po strani)
     private int _posetiociStrana = 1;
@@ -24,7 +25,7 @@ public partial class MainWindow : IObserver
     // Prijava glavnog prozora kao posmatraca (poziva se jednom, kad se prozor ucita)
     private void PretplatiSeNaPosetioce()
     {
-        _posetilacService.Subscribe(this);
+        _posetilacController.Subscribe(this);
     }
 
     // Ovo poziva Subject (NotifyObservers) posle svakog dodavanja, izmene i brisanja posetioca
@@ -38,7 +39,7 @@ public partial class MainWindow : IObserver
     // Puni tabelu posetilaca, ali samo onima koji staju na trenutnu stranu
     private void PrikaziPosetioce()
     {
-        List<Posetilac> svi = _posetilacService.GetAll();
+        List<Posetilac> svi = _posetilacController.GetAll();
 
         int brojStrana = BrojStranaPosetilaca();
         if (_posetiociStrana > brojStrana)
@@ -59,7 +60,7 @@ public partial class MainWindow : IObserver
 
     private int BrojStranaPosetilaca()
     {
-        int brojPosetilaca = _posetilacService.GetAll().Count;
+        int brojPosetilaca = _posetilacController.GetAll().Count;
         int brojStrana = (brojPosetilaca + PageSize - 1) / PageSize;
         if (brojStrana < 1)
         {
@@ -103,14 +104,14 @@ public partial class MainWindow : IObserver
 
     private void DodajPosetioca()
     {
-        DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(_posetilacService);
+        DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(_posetilacController);
         dijalog.Owner = this;
 
         // ShowDialog: prozor je modalan, glavni prozor ceka dok se on ne zatvori
         if (dijalog.ShowDialog() == true && dijalog.NoviPosetilac != null)
         {
             // posle Add, DAO javi posmatracima pa se tabela sama osvezi (Update)
-            _posetilacService.Add(dijalog.NoviPosetilac);
+            _posetilacController.Add(dijalog.NoviPosetilac);
 
             // idemo jos na poslednju stranu, da se odmah vidi novi posetilac
             _posetiociStrana = BrojStranaPosetilaca();
@@ -131,14 +132,14 @@ public partial class MainWindow : IObserver
             return;
         }
 
-        IzmeniPosetiocaWindow dijalog = new IzmeniPosetiocaWindow(posetilac, _posetilacService, _kupovinaService,
-                                                                  _knjigaService, _autorService, _izdavacService);
+        IzmeniPosetiocaWindow dijalog = new IzmeniPosetiocaWindow(posetilac, _posetilacController, _kupovinaController,
+                                                                  _knjigaService, _autorService, _izdavacController);
         dijalog.Owner = this;
 
         if (dijalog.ShowDialog() == true)
         {
             // tabela se osvezava sama preko Observer-a (Update)
-            _posetilacService.Update(posetilac);
+            _posetilacController.Update(posetilac);
         }
     }
 
@@ -174,7 +175,7 @@ public partial class MainWindow : IObserver
         {
             // servis brise i sve kupovine tog posetioca;
             // tabela se osvezava sama preko Observer-a (Update)
-            _posetilacService.Delete(posetilac.Id);
+            _posetilacController.Delete(posetilac.Id);
         }
     }
 
@@ -183,7 +184,7 @@ public partial class MainWindow : IObserver
     // Poziva se posle dodavanja ili izmene knjige: povezuje knjigu sa izabranim izdavacem
     private void PostaviIzdavacaKnjige(Knjiga knjiga, int izdavacId)
     {
-        _izdavacService.PostaviIzdavacaKnjige(knjiga, izdavacId);
+        _izdavacController.PostaviIzdavacaKnjige(knjiga, izdavacId);
         _knjigaService.Update(knjiga);
     }
 
@@ -192,7 +193,7 @@ public partial class MainWindow : IObserver
     // File -> Open -> Izdavaci: otvara prozor sa svim izdavacima
     private void OtvoriIzdavace()
     {
-        IzdavaciWindow prozor = new IzdavaciWindow(_izdavacService, _autorService);
+        IzdavaciWindow prozor = new IzdavaciWindow(_izdavacController, _autorService);
         prozor.Owner = this;
         prozor.ShowDialog();
     }

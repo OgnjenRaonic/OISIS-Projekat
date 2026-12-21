@@ -1,21 +1,21 @@
 using System.Windows;
 using Core.Models;
-using Core.Services;
+using WpfClient.Controllers;
 
 namespace WpfClient.Views;
 
 // Dijalog za dodavanje novog posetioca (#dodavanje_posetioca)
 public partial class DodajPosetiocaWindow : Window
 {
-    private readonly PosetilacService _posetilacService;
+    private readonly PosetilacController _posetilacController;
 
     // posetilac napravljen kada se pritisne Potvrdi (null ako se odustane)
     public Posetilac? NoviPosetilac { get; private set; }
 
-    public DodajPosetiocaWindow(PosetilacService posetilacService)
+    public DodajPosetiocaWindow(PosetilacController posetilacController)
     {
         InitializeComponent();
-        _posetilacService = posetilacService;
+        _posetilacController = posetilacController;
 
         cmbStatus.SelectedIndex = 0;
         Proveri();
@@ -36,7 +36,7 @@ public partial class DodajPosetiocaWindow : Window
             return;
         }
 
-        string greska = _posetilacService.ProveriPodatke(NapraviPosetioca(), 0);
+        string greska = _posetilacController.ProveriPodatke(NapraviPosetioca(), 0);
         txtGreska.Text = greska;
         btnPotvrdi.IsEnabled = greska == "";
     }

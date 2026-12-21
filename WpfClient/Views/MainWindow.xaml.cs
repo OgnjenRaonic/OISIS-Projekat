@@ -46,12 +46,12 @@ public partial class MainWindow : Window
         _autorService = new AutorService(new AutorDao());
         _knjigaService = new KnjigaService(new KnjigaDao());
 
-        // servisi studenta 1 (kada se prozor pravi bez kontrolera)
+        // kontroleri studenta 1 (kada se prozor pravi bez glavnog kontrolera)
         PosetilacDao posetilacDao = new PosetilacDao();
         KupovinaDao kupovinaDao = new KupovinaDao();
-        _posetilacService = new PosetilacService(posetilacDao, kupovinaDao);
-        _kupovinaService = new KupovinaService(kupovinaDao, posetilacDao);
-        _izdavacService = new IzdavacService(new IzdavacDao());
+        _posetilacController = new PosetilacController(new PosetilacService(posetilacDao, kupovinaDao));
+        _kupovinaController = new KupovinaController(new KupovinaService(kupovinaDao, posetilacDao));
+        _izdavacController = new IzdavacController(new IzdavacService(new IzdavacDao()));
 
         _timer = new DispatcherTimer();
         SetupTimer();
@@ -65,9 +65,9 @@ public partial class MainWindow : Window
         _adresaService = controller.AdresaService;
         _autorService = controller.AutorService;
         _knjigaService = controller.KnjigaService;
-        _posetilacService = controller.PosetilacService;
-        _kupovinaService = controller.KupovinaService;
-        _izdavacService = controller.IzdavacService;
+        _posetilacController = controller.PosetilacController;
+        _kupovinaController = controller.KupovinaController;
+        _izdavacController = controller.IzdavacController;
     }
 
     private void SetupTimer()
@@ -260,7 +260,7 @@ public partial class MainWindow : Window
 
     private void AddKnjigaDialog()
     {
-        var dialog = new DodajKnjiguWindow(_izdavacService.GetAll())
+        var dialog = new DodajKnjiguWindow(_izdavacController.GetAll())
         {
             Owner = this
         };
@@ -326,7 +326,7 @@ public partial class MainWindow : Window
                 () => _autorService.GetAll().ToList(),
                 DodajAutoraNaKnjigu,
                 UkloniAutoraSaKnjige,
-                _izdavacService.GetAll())
+                _izdavacController.GetAll())
             {
                 Owner = this
             };
@@ -735,9 +735,9 @@ public partial class MainWindow : Window
         _adresaService.Save();
         _autorService.Save();
         _knjigaService.Save();
-        _posetilacService.Sacuvaj();
-        _kupovinaService.Sacuvaj();
-        _izdavacService.Sacuvaj();
+        _posetilacController.Sacuvaj();
+        _kupovinaController.Sacuvaj();
+        _izdavacController.Sacuvaj();
 
         MessageBox.Show(
             this,

@@ -1,6 +1,7 @@
 using System.Windows;
 using Core.Models;
 using Core.Services;
+using WpfClient.Controllers;
 
 namespace WpfClient.Views;
 
@@ -9,27 +10,27 @@ namespace WpfClient.Views;
 public partial class IzmeniPosetiocaWindow : Window
 {
     private readonly Posetilac _posetilac;
-    private readonly PosetilacService _posetilacService;
-    private readonly KupovinaService _kupovinaService;
+    private readonly PosetilacController _posetilacController;
+    private readonly KupovinaController _kupovinaController;
     private readonly KnjigaService _knjigaService;
     private readonly AutorService _autorService;
-    private readonly IzdavacService _izdavacService;
+    private readonly IzdavacController _izdavacController;
 
     public IzmeniPosetiocaWindow(Posetilac posetilac,
-                                 PosetilacService posetilacService,
-                                 KupovinaService kupovinaService,
+                                 PosetilacController posetilacController,
+                                 KupovinaController kupovinaController,
                                  KnjigaService knjigaService,
                                  AutorService autorService,
-                                 IzdavacService izdavacService)
+                                 IzdavacController izdavacController)
     {
         InitializeComponent();
 
         _posetilac = posetilac;
-        _posetilacService = posetilacService;
-        _kupovinaService = kupovinaService;
+        _posetilacController = posetilacController;
+        _kupovinaController = kupovinaController;
         _knjigaService = knjigaService;
         _autorService = autorService;
-        _izdavacService = izdavacService;
+        _izdavacController = izdavacController;
 
         PopuniFormu();
         PrikaziKupljene();
@@ -73,13 +74,13 @@ public partial class IzmeniPosetiocaWindow : Window
     private void Proveri()
     {
         // dok se prozor jos pravi, servis i neka polja jos ne postoje
-        if (btnPotvrdi == null || txtGreska == null || _posetilacService == null)
+        if (btnPotvrdi == null || txtGreska == null || _posetilacController == null)
         {
             return;
         }
 
         // _posetilac.Id se preskace, da ne bi prijavilo da njegov broj karte vec postoji
-        string greska = _posetilacService.ProveriPodatke(NapraviPosetiocaIzForme(), _posetilac.Id);
+        string greska = _posetilacController.ProveriPodatke(NapraviPosetiocaIzForme(), _posetilac.Id);
         txtGreska.Text = greska;
         btnPotvrdi.IsEnabled = greska == "";
     }
@@ -152,13 +153,8 @@ public partial class IzmeniPosetiocaWindow : Window
         List<RedKupljeneKnjige> redovi = new List<RedKupljeneKnjige>();
         decimal potroseno = 0;
 
-        foreach (Kupovina kupovina in _kupovinaService.GetAll())
+        foreach (Kupovina kupovina in _kupovinaController.GetZaPosetioca(_posetilac.Id))
         {
-            if (kupovina.PosetilacId != _posetilac.Id)
-            {
-                continue;
-            }
-
             RedKupljeneKnjige red = new RedKupljeneKnjige();
             red.Datum = kupovina.DatumKupovine.ToString("dd.MM.yyyy.");
             red.Ocena = kupovina.Ocena;
@@ -209,7 +205,7 @@ public partial class IzmeniPosetiocaWindow : Window
 
             if (knjiga.IzdavacId != null)
             {
-                Izdavac? izdavac = _izdavacService.GetById(knjiga.IzdavacId.Value);
+                Izdavac? izdavac = _izdavacController.GetById(knjiga.IzdavacId.Value);
                 if (izdavac != null)
                 {
                     red.Izdavac = izdavac.Naziv;
