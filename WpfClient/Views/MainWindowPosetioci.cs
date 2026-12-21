@@ -1,3 +1,5 @@
+using System.Windows;
+using System.Windows.Input;
 using Core.Models;
 using Core.Services;
 using WpfClient.Utils;
@@ -96,6 +98,39 @@ public partial class MainWindow
             // idemo na poslednju stranu, da se odmah vidi novi posetilac
             _posetiociStrana = BrojStranaPosetilaca();
             PrikaziPosetioce();
+        }
+    }
+
+    // ===================== #izmena_posetioca =====================
+
+    private void IzmeniPosetioca()
+    {
+        // SelectedItem je red koji je oznacen u tabeli (null ako nista nije oznaceno)
+        Posetilac? posetilac = dgPosetioci.SelectedItem as Posetilac;
+        if (posetilac == null)
+        {
+            MessageBox.Show(this, LocalizationManager.Get("SelectVisitorWarning"), LocalizationManager.Get("MenuEdit"),
+                            MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        IzmeniPosetiocaWindow dijalog = new IzmeniPosetiocaWindow(posetilac, _posetilacService, _kupovinaService,
+                                                                  _knjigaService, _autorService, _izdavacService);
+        dijalog.Owner = this;
+
+        if (dijalog.ShowDialog() == true)
+        {
+            _posetilacService.Update(posetilac);
+            PrikaziPosetioce();
+        }
+    }
+
+    // dvoklik na red u tabeli otvara izmenu
+    private void DgPosetioci_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (dgPosetioci.SelectedItem != null)
+        {
+            IzmeniPosetioca();
         }
     }
 

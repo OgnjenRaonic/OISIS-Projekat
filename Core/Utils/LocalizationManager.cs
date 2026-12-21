@@ -73,6 +73,7 @@ public static class LocalizationManager
         ["DeleteBookConfirm"] = ("Da li ste sigurni da želite da obrišete knjigu \"{0}\"?", "Are you sure you want to delete book \"{0}\"?"),
         ["SelectAuthorWarning"] = ("Prvo označite autora za brisanje.", "Please select an author to delete first."),
         ["SelectBookWarning"] = ("Prvo označite knjigu za brisanje.", "Please select a book to delete first."),
+        ["SelectVisitorWarning"] = ("Prvo označite posetioca u tabeli.", "Please select a visitor in the table first."),
         ["SavedMessage"] = ("Stanje sačuvano.", "State saved."),
         ["AboutMessage"] = ("Sajam knjiga v1.0\nOISISI Projekat", "Book Fair v1.0\nOISISI Project")
     };

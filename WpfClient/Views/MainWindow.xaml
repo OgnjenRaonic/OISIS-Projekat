@@ -88,7 +88,8 @@
         <TabControl x:Name="mainTabControl" SelectionChanged="MainTabControl_SelectionChanged">
             <!-- Tab Posetioci -->
             <TabItem x:Name="tabPosetioci" Header="Posetioci">
-                <DataGrid x:Name="dgPosetioci" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                <DataGrid x:Name="dgPosetioci" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                          MouseDoubleClick="DgPosetioci_MouseDoubleClick">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}" Width="*"/>
                         <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>

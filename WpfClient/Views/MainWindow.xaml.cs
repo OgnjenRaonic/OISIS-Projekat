@@ -273,7 +273,11 @@ public partial class MainWindow : Window
     // --- IZMENA (#izmena_autora, #izmena_knjige) ---
     private void ToolbarEdit_Click(object sender, RoutedEventArgs e)
     {
-        if (mainTabControl.SelectedItem == tabAutori)
+        if (mainTabControl.SelectedItem == tabPosetioci)
+        {
+            IzmeniPosetioca();
+        }
+        else if (mainTabControl.SelectedItem == tabAutori)
         {
             if (dgAutori.SelectedItem is not Autor selectedAutor)
             {
