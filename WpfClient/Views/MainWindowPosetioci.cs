@@ -1,8 +1,10 @@
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 using Core.Models;
 using Core.Observer;
 using WpfClient.Controllers;
+using WpfClient.DTO;
 using WpfClient.Utils;
 
 namespace WpfClient.Views;
@@ -20,11 +22,20 @@ public partial class MainWindow : IObserver
     // trenutna strana u tabeli posetilaca (paginacija, 16 po strani)
     private int _posetiociStrana = 1;
 
+    // Posetioci koji se vide u tabeli (tabela je povezana Binding-om na ovu kolekciju).
+    // ObservableCollection sama javlja tabeli kada se doda ili ukloni element.
+    public ObservableCollection<PosetilacDTO> Posetioci { get; set; } = new ObservableCollection<PosetilacDTO>();
+
+    // red koji je oznacen u tabeli (Binding na SelectedItem), null ako nista nije oznaceno
+    public PosetilacDTO? IzabraniPosetilac { get; set; }
+
     // ===================== Observer =====================
 
     // Prijava glavnog prozora kao posmatraca (poziva se jednom, kad se prozor ucita)
     private void PretplatiSeNaPosetioce()
     {
+        // DataContext = this: Binding "Posetioci" i "IzabraniPosetilac" u XAML-u traze svojstva u ovoj klasi
+        DataContext = this;
         _posetilacController.Subscribe(this);
     }
 
@@ -47,14 +58,14 @@ public partial class MainWindow : IObserver
             _posetiociStrana = brojStrana;
         }
 
-        List<Posetilac> naStrani = new List<Posetilac>();
+        // praznimo kolekciju i punimo je DTO-ovima posetilaca sa trenutne strane
+        Posetioci.Clear();
         int pocetak = (_posetiociStrana - 1) * PageSize;
         for (int i = pocetak; i < svi.Count && i < pocetak + PageSize; i++)
         {
-            naStrani.Add(svi[i]);
+            Posetioci.Add(new PosetilacDTO(svi[i]));
         }
 
-        dgPosetioci.ItemsSource = naStrani;
         AzurirajPaginacijuPosetilaca();
     }
 
@@ -108,11 +119,9 @@ public partial class MainWindow : IObserver
         dijalog.Owner = this;
 
         // ShowDialog: prozor je modalan, glavni prozor ceka dok se on ne zatvori
-        if (dijalog.ShowDialog() == true && dijalog.NoviPosetilac != null)
+        // dijalog sam dodaje posetioca preko kontrolera, a tabela se osvezi preko Observer-a
+        if (dijalog.ShowDialog() == true)
         {
-            // posle Add, DAO javi posmatracima pa se tabela sama osvezi (Update)
-            _posetilacController.Add(dijalog.NoviPosetilac);
-
             // idemo jos na poslednju stranu, da se odmah vidi novi posetilac
             _posetiociStrana = BrojStranaPosetilaca();
             PrikaziPosetioce();
@@ -123,8 +132,12 @@ public partial class MainWindow : IObserver
 
     private void IzmeniPosetioca()
     {
-        // SelectedItem je red koji je oznacen u tabeli (null ako nista nije oznaceno)
-        Posetilac? posetilac = dgPosetioci.SelectedItem as Posetilac;
+        // u tabeli su DTO-ovi, pa pravog posetioca trazimo preko kontrolera po ID-ju
+        Posetilac? posetilac = null;
+        if (IzabraniPosetilac != null)
+        {
+            posetilac = _posetilacController.GetById(IzabraniPosetilac.Id);
+        }
         if (posetilac == null)
         {
             MessageBox.Show(this, LocalizationManager.Get("SelectVisitorWarning"), LocalizationManager.Get("MenuEdit"),
@@ -136,17 +149,14 @@ public partial class MainWindow : IObserver
                                                                   _knjigaService, _autorService, _izdavacController);
         dijalog.Owner = this;
 
-        if (dijalog.ShowDialog() == true)
-        {
-            // tabela se osvezava sama preko Observer-a (Update)
-            _posetilacController.Update(posetilac);
-        }
+        // dijalog sam menja posetioca preko kontrolera, a tabela se osvezi preko Observer-a
+        dijalog.ShowDialog();
     }
 
     // dvoklik na red u tabeli otvara izmenu
     private void DgPosetioci_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
-        if (dgPosetioci.SelectedItem != null)
+        if (IzabraniPosetilac != null)
         {
             IzmeniPosetioca();
         }
@@ -156,7 +166,7 @@ public partial class MainWindow : IObserver
 
     private void ObrisiPosetioca()
     {
-        Posetilac? posetilac = dgPosetioci.SelectedItem as Posetilac;
+        PosetilacDTO? posetilac = IzabraniPosetilac;
         if (posetilac == null)
         {
             MessageBox.Show(this, LocalizationManager.Get("SelectVisitorWarning"), LocalizationManager.Get("DeleteVisitorTitle"),

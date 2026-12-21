@@ -29,43 +29,43 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Grid.Column="0" Text="Broj članske karte *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtBrojKarte" Grid.Row="0" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.BrojClanskeKarte, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="1" Grid.Column="0" Text="Ime *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtIme" Grid.Row="1" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.Ime, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="2" Grid.Column="0" Text="Prezime *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtPrezime" Grid.Row="2" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.Prezime, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="3" Grid.Column="0" Text="Datum rođenja *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <DatePicker x:Name="dpDatumRodjenja" Grid.Row="3" Grid.Column="1" Margin="0,0,0,6" SelectedDateChanged="Polje_Promenjeno"/>
+        <DatePicker Grid.Row="3" Grid.Column="1" Margin="0,0,0,6" SelectedDate="{Binding Posetilac.DatumRodjenja}"/>
 
         <TextBlock Grid.Row="4" Grid.Column="0" Text="Kontakt telefon *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtTelefon" Grid.Row="4" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.KontaktTelefon, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="5" Grid.Column="0" Text="E-mejl *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtEmail" Grid.Row="5" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="5" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.Email, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="6" Grid.Column="0" Text="Status *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <ComboBox x:Name="cmbStatus" Grid.Row="6" Grid.Column="1" Margin="0,0,0,6" SelectionChanged="Polje_Promenjeno">
+        <ComboBox Grid.Row="6" Grid.Column="1" Margin="0,0,0,6" SelectedIndex="{Binding Posetilac.StatusIndex}">
             <ComboBoxItem Content="Redovan"/>
             <ComboBoxItem Content="VIP"/>
         </ComboBox>
 
         <TextBlock Grid.Row="7" Grid.Column="0" Text="Godina članstva *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtGodinaClanstva" Grid.Row="7" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="7" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.GodinaClanstva, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="8" Grid.Column="0" Text="Ulica *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtUlica" Grid.Row="8" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="8" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.Ulica, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="9" Grid.Column="0" Text="Broj *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtBroj" Grid.Row="9" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="9" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.Broj, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="10" Grid.Column="0" Text="Grad *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtGrad" Grid.Row="10" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="10" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.Grad, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="11" Grid.Column="0" Text="Država *" VerticalAlignment="Center" Margin="0,0,12,6"/>
-        <TextBox x:Name="txtDrzava" Grid.Row="11" Grid.Column="1" Margin="0,0,0,6" TextChanged="Polje_Promenjeno"/>
+        <TextBox Grid.Row="11" Grid.Column="1" Margin="0,0,0,6" Text="{Binding Posetilac.Drzava, UpdateSourceTrigger=PropertyChanged}"/>
 
         <!-- poruka sta jos nije ispravno -->
         <TextBlock x:Name="txtGreska" Grid.Row="12" Grid.ColumnSpan="2" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,6,0,0"/>

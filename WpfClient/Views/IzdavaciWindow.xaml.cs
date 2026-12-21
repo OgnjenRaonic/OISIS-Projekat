@@ -2,6 +2,7 @@ using System.Windows;
 using Core.Models;
 using Core.Services;
 using WpfClient.Controllers;
+using WpfClient.DTO;
 using WpfClient.Utils;
 
 namespace WpfClient.Views;
@@ -24,20 +25,15 @@ public partial class IzdavaciWindow : Window
         PrikaziIzdavace();
     }
 
-    // Za svakog izdavaca pravimo jedan red tabele
+    // Za svakog izdavaca pravimo jedan DTO (jedan red tabele)
     private void PrikaziIzdavace()
     {
-        List<RedIzdavaca> redovi = new List<RedIzdavaca>();
+        List<IzdavacDTO> redovi = new List<IzdavacDTO>();
 
         foreach (Izdavac izdavac in _izdavacController.GetAll())
         {
-            RedIzdavaca red = new RedIzdavaca();
-            red.Sifra = izdavac.Sifra;
-            red.Naziv = izdavac.Naziv;
-            red.Sef = ImeSefa(izdavac.SefId);
-            red.BrojAutora = izdavac.AutorIds.Count;
-            red.BrojKnjiga = izdavac.KnjigaIds.Count;
-            redovi.Add(red);
+            // DTO umesto ID-ja sefa cuva njegovo ime, i broj autora i knjiga
+            redovi.Add(new IzdavacDTO(izdavac, ImeSefa(izdavac.SefId)));
         }
 
         dgIzdavaci.ItemsSource = redovi;

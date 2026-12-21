@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization;
-
 namespace Core.Models;
 
 public class Posetilac
@@ -33,25 +31,4 @@ public class Posetilac
 
     // ID-jevi knjiga koje posetilac ima na listi zelja
     public List<int> ListaZeljaIds { get; set; } = new List<int>();
-
-    // ----- samo za prikaz u tabeli (JsonIgnore = ne upisuje se u fajl) -----
-
-    [JsonIgnore]
-    public string AdresaTekst
-    {
-        get { return Adresa.Ulica + " " + Adresa.Broj + ", " + Adresa.Grad; }
-    }
-
-    [JsonIgnore]
-    public string StatusTekst
-    {
-        get
-        {
-            if (Status == StatusPosetioca.V)
-            {
-                return "VIP";
-            }
-            return "Redovan";
-        }
-    }
 }

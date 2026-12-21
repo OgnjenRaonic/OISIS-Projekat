@@ -1,7 +1,9 @@
+using System.ComponentModel;
 using System.Windows;
 using Core.Models;
 using Core.Services;
 using WpfClient.Controllers;
+using WpfClient.DTO;
 
 namespace WpfClient.Views;
 
@@ -15,6 +17,9 @@ public partial class IzmeniPosetiocaWindow : Window
     private readonly KnjigaService _knjigaService;
     private readonly AutorService _autorService;
     private readonly IzdavacController _izdavacController;
+
+    // DTO (kopija podataka posetioca) sa kojim su povezana polja na tabu Informacije
+    public PosetilacDTO Posetilac { get; set; }
 
     public IzmeniPosetiocaWindow(Posetilac posetilac,
                                  PosetilacController posetilacController,
@@ -32,7 +37,11 @@ public partial class IzmeniPosetiocaWindow : Window
         _autorService = autorService;
         _izdavacController = izdavacController;
 
-        PopuniFormu();
+        // forma dobija kopiju podataka (DTO), a ne samog posetioca
+        Posetilac = new PosetilacDTO(posetilac);
+        DataContext = this;
+        Posetilac.PropertyChanged += Posetilac_PropertyChanged;
+
         PrikaziKupljene();
         PrikaziListuZelja();
         Proveri();
@@ -40,32 +49,7 @@ public partial class IzmeniPosetiocaWindow : Window
 
     // ===================== Tab Informacije =====================
 
-    // Upisuje trenutne podatke posetioca u polja forme
-    private void PopuniFormu()
-    {
-        txtBrojKarte.Text = _posetilac.BrojClanskeKarte;
-        txtIme.Text = _posetilac.Ime;
-        txtPrezime.Text = _posetilac.Prezime;
-        dpDatumRodjenja.SelectedDate = _posetilac.DatumRodjenja;
-        txtTelefon.Text = _posetilac.KontaktTelefon;
-        txtEmail.Text = _posetilac.Email;
-        txtGodinaClanstva.Text = _posetilac.TrenutnaGodinaClanstva.ToString();
-        txtUlica.Text = _posetilac.Adresa.Ulica;
-        txtBroj.Text = _posetilac.Adresa.Broj;
-        txtGrad.Text = _posetilac.Adresa.Grad;
-        txtDrzava.Text = _posetilac.Adresa.Drzava;
-
-        if (_posetilac.Status == StatusPosetioca.V)
-        {
-            cmbStatus.SelectedIndex = 1;
-        }
-        else
-        {
-            cmbStatus.SelectedIndex = 0;
-        }
-    }
-
-    private void Polje_Promenjeno(object sender, RoutedEventArgs e)
+    private void Posetilac_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         Proveri();
     }
@@ -73,71 +57,18 @@ public partial class IzmeniPosetiocaWindow : Window
     // Dugme Potvrdi je aktivno samo kada su svi podaci ispravni
     private void Proveri()
     {
-        // dok se prozor jos pravi, servis i neka polja jos ne postoje
-        if (btnPotvrdi == null || txtGreska == null || _posetilacController == null)
-        {
-            return;
-        }
-
         // _posetilac.Id se preskace, da ne bi prijavilo da njegov broj karte vec postoji
-        string greska = _posetilacController.ProveriPodatke(NapraviPosetiocaIzForme(), _posetilac.Id);
+        string greska = _posetilacController.ProveriPodatke(Posetilac.ToPosetilac(), _posetilac.Id);
         txtGreska.Text = greska;
         btnPotvrdi.IsEnabled = greska == "";
     }
 
-    // Pravi privremenog posetioca od onoga sto pise u formi (za proveru)
-    private Posetilac NapraviPosetiocaIzForme()
-    {
-        Posetilac posetilac = new Posetilac();
-        posetilac.BrojClanskeKarte = txtBrojKarte.Text.Trim();
-        posetilac.Ime = txtIme.Text.Trim();
-        posetilac.Prezime = txtPrezime.Text.Trim();
-        posetilac.KontaktTelefon = txtTelefon.Text.Trim();
-        posetilac.Email = txtEmail.Text.Trim();
-        posetilac.Adresa.Ulica = txtUlica.Text.Trim();
-        posetilac.Adresa.Broj = txtBroj.Text.Trim();
-        posetilac.Adresa.Grad = txtGrad.Text.Trim();
-        posetilac.Adresa.Drzava = txtDrzava.Text.Trim();
-
-        if (dpDatumRodjenja.SelectedDate != null)
-        {
-            posetilac.DatumRodjenja = dpDatumRodjenja.SelectedDate.Value;
-        }
-
-        int godina;
-        if (int.TryParse(txtGodinaClanstva.Text.Trim(), out godina))
-        {
-            posetilac.TrenutnaGodinaClanstva = godina;
-        }
-
-        if (cmbStatus.SelectedIndex == 1)
-        {
-            posetilac.Status = StatusPosetioca.V;
-        }
-        else
-        {
-            posetilac.Status = StatusPosetioca.R;
-        }
-
-        return posetilac;
-    }
-
-    // Tek na Potvrdi se novi podaci prepisuju u pravog posetioca.
+    // Forma menja samo DTO (kopiju), a pravi posetilac se menja tek ovde.
     // Ako se pritisne Odustani, posetilac ostaje nepromenjen.
     private void BtnPotvrdi_Click(object sender, RoutedEventArgs e)
     {
-        Posetilac izForme = NapraviPosetiocaIzForme();
-
-        _posetilac.BrojClanskeKarte = izForme.BrojClanskeKarte;
-        _posetilac.Ime = izForme.Ime;
-        _posetilac.Prezime = izForme.Prezime;
-        _posetilac.DatumRodjenja = izForme.DatumRodjenja;
-        _posetilac.KontaktTelefon = izForme.KontaktTelefon;
-        _posetilac.Email = izForme.Email;
-        _posetilac.Adresa = izForme.Adresa;
-        _posetilac.TrenutnaGodinaClanstva = izForme.TrenutnaGodinaClanstva;
-        _posetilac.Status = izForme.Status;
-
+        // kontroler menja posetioca; DAO zatim obavesti glavni prozor (Observer)
+        _posetilacController.Update(Posetilac.ToPosetilac());
         DialogResult = true;
     }
 
@@ -150,28 +81,16 @@ public partial class IzmeniPosetiocaWindow : Window
 
     private void PrikaziKupljene()
     {
-        List<RedKupljeneKnjige> redovi = new List<RedKupljeneKnjige>();
+        List<KupovinaDTO> redovi = new List<KupovinaDTO>();
         decimal potroseno = 0;
 
         foreach (Kupovina kupovina in _kupovinaController.GetZaPosetioca(_posetilac.Id))
         {
-            RedKupljeneKnjige red = new RedKupljeneKnjige();
-            red.Datum = kupovina.DatumKupovine.ToString("dd.MM.yyyy.");
-            red.Ocena = kupovina.Ocena;
-
             Knjiga? knjiga = _knjigaService.GetById(kupovina.KnjigaId);
-            if (knjiga != null)
-            {
-                red.Isbn = knjiga.ISBN;
-                red.Naziv = knjiga.Naziv;
-                red.Cena = knjiga.Cena;
-                potroseno = potroseno + knjiga.Cena;
-            }
-            else
-            {
-                red.Naziv = "nepoznata knjiga (ID " + kupovina.KnjigaId + ")";
-            }
 
+            // DTO spaja podatke kupovine i knjige u jedan red tabele
+            KupovinaDTO red = new KupovinaDTO(kupovina, knjiga);
+            potroseno = potroseno + red.Cena;
             redovi.Add(red);
         }
 

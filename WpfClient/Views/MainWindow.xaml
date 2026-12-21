@@ -142,6 +142,7 @@
             <!-- Tab Posetioci -->
             <TabItem x:Name="tabPosetioci" Header="Posetioci">
                 <DataGrid x:Name="dgPosetioci" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                          ItemsSource="{Binding Posetioci}" SelectedItem="{Binding IzabraniPosetilac}"
                           MouseDoubleClick="DgPosetioci_MouseDoubleClick">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}" Width="*"/>
