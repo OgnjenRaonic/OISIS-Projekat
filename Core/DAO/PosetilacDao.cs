@@ -1,5 +1,6 @@
 using Core.Interfaces;
 using Core.Models;
+using Core.Observer;
 using Core.Utils;
 
 namespace Core.DAO;
@@ -9,10 +10,15 @@ public class PosetilacDao : IPosetilacDao
     private readonly string _putanja;
     private List<Posetilac> _posetioci;
 
+    // Observer: posmatraci (npr. glavni prozor) se ovde prijavljuju
+    // i dobijaju obavestenje posle svakog dodavanja, izmene i brisanja posetilaca
+    public Subject PosetilacSubject { get; }
+
     public PosetilacDao()
     {
         _putanja = Serijalizacija.Putanja("posetioci.json");
         _posetioci = Serijalizacija.Ucitaj<Posetilac>(_putanja);
+        PosetilacSubject = new Subject();
     }
 
     public Posetilac? GetById(int id)
@@ -37,6 +43,7 @@ public class PosetilacDao : IPosetilacDao
         posetilac.Id = SledeciId();
         _posetioci.Add(posetilac);
         Sacuvaj();
+        PosetilacSubject.NotifyObservers();
     }
 
     public void Update(Posetilac posetilac)
@@ -47,6 +54,7 @@ public class PosetilacDao : IPosetilacDao
             {
                 _posetioci[i] = posetilac;
                 Sacuvaj();
+                PosetilacSubject.NotifyObservers();
                 return;
             }
         }
@@ -59,6 +67,7 @@ public class PosetilacDao : IPosetilacDao
         {
             _posetioci.Remove(posetilac);
             Sacuvaj();
+            PosetilacSubject.NotifyObservers();
         }
     }
 

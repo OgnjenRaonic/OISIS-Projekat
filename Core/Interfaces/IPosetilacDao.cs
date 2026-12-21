@@ -1,4 +1,5 @@
 using Core.Models;
+using Core.Observer;
 
 namespace Core.Interfaces;
 
@@ -15,4 +16,7 @@ public interface IPosetilacDao
     void Delete(int id);
 
     void Sacuvaj();
+
+    // subjekat kod koga se prijavljuju posmatraci (Observer sablon)
+    Subject PosetilacSubject { get; }
 }

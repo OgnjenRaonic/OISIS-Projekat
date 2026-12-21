@@ -1,5 +1,6 @@
 using Core.Interfaces;
 using Core.Models;
+using Core.Observer;
 using Core.Utils;
 
 namespace Core.DAO;
@@ -9,10 +10,15 @@ public class IzdavacDao : IIzdavacDao
     private readonly string _putanja;
     private List<Izdavac> _izdavaci;
 
+    // Observer: posmatraci (npr. glavni prozor) se ovde prijavljuju
+    // i dobijaju obavestenje posle svakog dodavanja, izmene i brisanja izdavaca
+    public Subject IzdavacSubject { get; }
+
     public IzdavacDao()
     {
         _putanja = Serijalizacija.Putanja("izdavaci.json");
         _izdavaci = Serijalizacija.Ucitaj<Izdavac>(_putanja);
+        IzdavacSubject = new Subject();
     }
 
     public Izdavac? GetById(int id)
@@ -37,6 +43,7 @@ public class IzdavacDao : IIzdavacDao
         izdavac.Id = SledeciId();
         _izdavaci.Add(izdavac);
         Sacuvaj();
+        IzdavacSubject.NotifyObservers();
     }
 
     public void Update(Izdavac izdavac)
@@ -47,6 +54,7 @@ public class IzdavacDao : IIzdavacDao
             {
                 _izdavaci[i] = izdavac;
                 Sacuvaj();
+                IzdavacSubject.NotifyObservers();
                 return;
             }
         }
@@ -59,6 +67,7 @@ public class IzdavacDao : IIzdavacDao
         {
             _izdavaci.Remove(izdavac);
             Sacuvaj();
+            IzdavacSubject.NotifyObservers();
         }
     }
 

@@ -1,5 +1,6 @@
 using Core.Interfaces;
 using Core.Models;
+using Core.Observer;
 
 namespace Core.Services;
 
@@ -51,6 +52,12 @@ public class KupovinaService
             posetilac.ProsecnaOcena = IzracunajProsecnuOcenu(posetilac.Id);
             _posetilacDao.Update(posetilac);
         }
+    }
+
+    // Observer: prijavljuje posmatraca da dobija obavestenja o promenama kupovina
+    public void Subscribe(IObserver observer)
+    {
+        _kupovinaDao.KupovinaSubject.Subscribe(observer);
     }
 
     // cuva trenutno stanje u fajl (koristi se za File -> Save)

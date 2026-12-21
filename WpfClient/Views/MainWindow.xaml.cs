@@ -93,6 +93,7 @@ public partial class MainWindow : Window
         Top = (SystemParameters.PrimaryScreenHeight - Height) / 2;
 
         ApplyLocalization();
+        PretplatiSeNaPosetioce();
         RefreshData();
     }
 

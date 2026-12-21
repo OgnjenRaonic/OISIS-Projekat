@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using Core.Models;
+using Core.Observer;
 using Core.Services;
 using WpfClient.Utils;
 
@@ -8,7 +9,8 @@ namespace WpfClient.Views;
 
 // Deo glavnog prozora koji radi student 1: posetioci, kupovine i izdavaci.
 // "partial" znaci da je ovo ista klasa MainWindow, samo napisana u vise fajlova.
-public partial class MainWindow
+// IObserver: glavni prozor je posmatrac - kad se posetioci promene, sam osvezi tabelu.
+public partial class MainWindow : IObserver
 {
     private readonly PosetilacService _posetilacService;
     private readonly KupovinaService _kupovinaService;
@@ -16,6 +18,20 @@ public partial class MainWindow
 
     // trenutna strana u tabeli posetilaca (paginacija, 16 po strani)
     private int _posetiociStrana = 1;
+
+    // ===================== Observer =====================
+
+    // Prijava glavnog prozora kao posmatraca (poziva se jednom, kad se prozor ucita)
+    private void PretplatiSeNaPosetioce()
+    {
+        _posetilacService.Subscribe(this);
+    }
+
+    // Ovo poziva Subject (NotifyObservers) posle svakog dodavanja, izmene i brisanja posetioca
+    public void Update()
+    {
+        PrikaziPosetioce();
+    }
 
     // ===================== #prikaz_posetilaca =====================
 
@@ -93,9 +109,10 @@ public partial class MainWindow
         // ShowDialog: prozor je modalan, glavni prozor ceka dok se on ne zatvori
         if (dijalog.ShowDialog() == true && dijalog.NoviPosetilac != null)
         {
+            // posle Add, DAO javi posmatracima pa se tabela sama osvezi (Update)
             _posetilacService.Add(dijalog.NoviPosetilac);
 
-            // idemo na poslednju stranu, da se odmah vidi novi posetilac
+            // idemo jos na poslednju stranu, da se odmah vidi novi posetilac
             _posetiociStrana = BrojStranaPosetilaca();
             PrikaziPosetioce();
         }
@@ -120,8 +137,8 @@ public partial class MainWindow
 
         if (dijalog.ShowDialog() == true)
         {
+            // tabela se osvezava sama preko Observer-a (Update)
             _posetilacService.Update(posetilac);
-            PrikaziPosetioce();
         }
     }
 
@@ -155,9 +172,9 @@ public partial class MainWindow
 
         if (odgovor == MessageBoxResult.Yes)
         {
-            // servis brise i sve kupovine tog posetioca
+            // servis brise i sve kupovine tog posetioca;
+            // tabela se osvezava sama preko Observer-a (Update)
             _posetilacService.Delete(posetilac.Id);
-            PrikaziPosetioce();
         }
     }
 

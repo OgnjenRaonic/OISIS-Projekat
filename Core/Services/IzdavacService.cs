@@ -1,5 +1,6 @@
 using Core.Interfaces;
 using Core.Models;
+using Core.Observer;
 
 namespace Core.Services;
 
@@ -32,6 +33,12 @@ public class IzdavacService
     {
         DodajSefaUAutore(izdavac);
         _izdavacDao.Update(izdavac);
+    }
+
+    // Observer: prijavljuje posmatraca da dobija obavestenja o promenama izdavaca
+    public void Subscribe(IObserver observer)
+    {
+        _izdavacDao.IzdavacSubject.Subscribe(observer);
     }
 
     // cuva trenutno stanje u fajl (koristi se za File -> Save)

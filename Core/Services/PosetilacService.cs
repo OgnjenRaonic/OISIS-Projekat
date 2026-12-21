@@ -1,5 +1,6 @@
 using Core.Interfaces;
 using Core.Models;
+using Core.Observer;
 using Core.Utils;
 
 namespace Core.Services;
@@ -36,6 +37,12 @@ public class PosetilacService
     public void Update(Posetilac posetilac)
     {
         _posetilacDao.Update(posetilac);
+    }
+
+    // Observer: prijavljuje posmatraca da dobija obavestenja o promenama posetilaca
+    public void Subscribe(IObserver observer)
+    {
+        _posetilacDao.PosetilacSubject.Subscribe(observer);
     }
 
     // cuva trenutno stanje u fajl (koristi se za File -> Save)
