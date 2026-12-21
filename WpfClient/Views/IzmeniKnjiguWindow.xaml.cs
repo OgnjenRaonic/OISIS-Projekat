@@ -18,14 +18,23 @@ public partial class IzmeniKnjiguWindow : Window
     private Autor? _dodeljeniAutor;
     public bool PodaciIzmenjeni { get; private set; }
 
+    // izdavaci koji se nude u padajucoj listi (istim redom kao u listi)
+    private readonly List<Izdavac> _izdavaci;
+
+    // ID izabranog izdavaca, 0 ako knjiga nema izdavaca
+    public int IzabraniIzdavacId { get; private set; }
+
     public IzmeniKnjiguWindow(
         Knjiga knjiga,
         Func<Knjiga, Autor?> getTrenutniAutor,
         Func<List<Autor>> getSviAutori,
         Action<Knjiga, Autor> dodajAutoraNaKnjigu,
-        Action<Knjiga, Autor> ukloniAutoraSaKnjige)
+        Action<Knjiga, Autor> ukloniAutoraSaKnjige,
+        List<Izdavac> izdavaci)
     {
         InitializeComponent();
+
+        _izdavaci = izdavaci;
 
         _knjiga = knjiga;
         _getTrenutniAutor = getTrenutniAutor;
@@ -35,6 +44,7 @@ public partial class IzmeniKnjiguWindow : Window
 
         _dodeljeniAutor = _getTrenutniAutor(_knjiga);
         LoadKnjigaData();
+        PopuniIzdavace();
         UpdateAutorField();
         ValidateForm(null, null!);
     }
@@ -46,6 +56,25 @@ public partial class IzmeniKnjiguWindow : Window
         txtCena.Text = _knjiga.Cena.ToString(CultureInfo.InvariantCulture);
         txtGodinaIzdanja.Text = _knjiga.GodinaIzdanja.ToString();
         txtZanr.Text = _knjiga.Zanr;
+        txtBrojStrana.Text = _knjiga.BrojStrana.ToString();
+    }
+
+    // Prva stavka je "nema izdavaca", a posle nje idu nazivi svih izdavaca.
+    // Odmah oznacavamo trenutnog izdavaca knjige.
+    private void PopuniIzdavace()
+    {
+        cmbIzdavac.Items.Add("(nema izdavača)");
+        cmbIzdavac.SelectedIndex = 0;
+
+        for (int i = 0; i < _izdavaci.Count; i++)
+        {
+            cmbIzdavac.Items.Add(_izdavaci[i].Naziv);
+
+            if (_knjiga.IzdavacId == _izdavaci[i].Id)
+            {
+                cmbIzdavac.SelectedIndex = i + 1;
+            }
+        }
     }
 
     private void UpdateAutorField()
@@ -75,10 +104,11 @@ public partial class IzmeniKnjiguWindow : Window
             NumberStyles.Any,
             CultureInfo.InvariantCulture,
             out decimal cena) && cena >= 0;
+        bool validStrane = int.TryParse(txtBrojStrana.Text.Trim(), out int strane) && strane > 0;
 
         if (btnPotvrdi != null)
         {
-            btnPotvrdi.IsEnabled = validIsbn && validNaziv && validZanr && validGodina && validCena;
+            btnPotvrdi.IsEnabled = validIsbn && validNaziv && validZanr && validGodina && validCena && validStrane;
         }
     }
 
@@ -140,6 +170,17 @@ public partial class IzmeniKnjiguWindow : Window
         _knjiga.Cena = cena;
         _knjiga.GodinaIzdanja = godina;
         _knjiga.Zanr = txtZanr.Text.Trim();
+
+        int brojStrana;
+        int.TryParse(txtBrojStrana.Text.Trim(), out brojStrana);
+        _knjiga.BrojStrana = brojStrana;
+
+        // stavka 0 je "nema izdavaca", pa je izdavac na mestu i u listi _izdavaci na mestu i - 1
+        IzabraniIzdavacId = 0;
+        if (cmbIzdavac.SelectedIndex > 0)
+        {
+            IzabraniIzdavacId = _izdavaci[cmbIzdavac.SelectedIndex - 1].Id;
+        }
 
         PodaciIzmenjeni = true;
         DialogResult = true;

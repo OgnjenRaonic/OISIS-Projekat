@@ -59,6 +59,35 @@ public class IzdavacService
         return false;
     }
 
+    // Postavlja izdavaca knjige (izdavacId = 0 znaci da knjiga nema izdavaca).
+    // Knjigu prvo sklanjamo sa spiska starog izdavaca, pa je dodajemo novom.
+    // Posle ovoga treba sacuvati i knjigu (KnjigaService.Update).
+    public void PostaviIzdavacaKnjige(Knjiga knjiga, int izdavacId)
+    {
+        foreach (Izdavac izdavac in _izdavacDao.GetAll())
+        {
+            if (izdavac.KnjigaIds.Contains(knjiga.Id))
+            {
+                izdavac.KnjigaIds.Remove(knjiga.Id);
+                _izdavacDao.Update(izdavac);
+            }
+        }
+
+        if (izdavacId == 0)
+        {
+            knjiga.IzdavacId = null;
+            return;
+        }
+
+        Izdavac? noviIzdavac = _izdavacDao.GetById(izdavacId);
+        if (noviIzdavac != null)
+        {
+            noviIzdavac.KnjigaIds.Add(knjiga.Id);
+            _izdavacDao.Update(noviIzdavac);
+            knjiga.IzdavacId = izdavacId;
+        }
+    }
+
     // Sef izdavaca je jedan od autora tog izdavaca, pa mora biti i u spisku autora
     private void DodajSefaUAutore(Izdavac izdavac)
     {

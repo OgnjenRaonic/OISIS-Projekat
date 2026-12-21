@@ -259,7 +259,7 @@ public partial class MainWindow : Window
 
     private void AddKnjigaDialog()
     {
-        var dialog = new DodajKnjiguWindow
+        var dialog = new DodajKnjiguWindow(_izdavacService.GetAll())
         {
             Owner = this
         };
@@ -267,6 +267,7 @@ public partial class MainWindow : Window
         if (dialog.ShowDialog() == true && dialog.KreiranaKnjiga != null)
         {
             _knjigaService.Add(dialog.KreiranaKnjiga);
+            PostaviIzdavacaKnjige(dialog.KreiranaKnjiga, dialog.IzabraniIzdavacId);
             ApplySearchAndSort();
         }
     }
@@ -323,14 +324,20 @@ public partial class MainWindow : Window
                 GetTrenutniAutorZaKnjigu,
                 () => _autorService.GetAll().ToList(),
                 DodajAutoraNaKnjigu,
-                UkloniAutoraSaKnjige)
+                UkloniAutoraSaKnjige,
+                _izdavacService.GetAll())
             {
                 Owner = this
             };
 
-            if (dialog.ShowDialog() == true || dialog.PodaciIzmenjeni)
+            bool potvrdjeno = dialog.ShowDialog() == true;
+            if (potvrdjeno || dialog.PodaciIzmenjeni)
             {
                 _knjigaService.Update(selectedKnjiga);
+                if (potvrdjeno)
+                {
+                    PostaviIzdavacaKnjige(selectedKnjiga, dialog.IzabraniIzdavacId);
+                }
                 ApplySearchAndSort();
             }
         }

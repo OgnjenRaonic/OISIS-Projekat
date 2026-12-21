@@ -161,6 +161,15 @@ public partial class MainWindow
         }
     }
 
+    // ===================== #dodavanje_knjige, #izmena_knjige =====================
+
+    // Poziva se posle dodavanja ili izmene knjige: povezuje knjigu sa izabranim izdavacem
+    private void PostaviIzdavacaKnjige(Knjiga knjiga, int izdavacId)
+    {
+        _izdavacService.PostaviIzdavacaKnjige(knjiga, izdavacId);
+        _knjigaService.Update(knjiga);
+    }
+
     // ===================== #menu_bar =====================
 
     // File -> Open -> Izdavaci: otvara prozor sa svim izdavacima

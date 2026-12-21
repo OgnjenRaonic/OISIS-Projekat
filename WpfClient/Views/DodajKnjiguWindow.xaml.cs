@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,10 +11,29 @@ public partial class DodajKnjiguWindow : Window
 {
     public Knjiga? KreiranaKnjiga { get; private set; }
 
-    public DodajKnjiguWindow()
+    // izdavaci koji se nude u padajucoj listi (istim redom kao u listi)
+    private readonly List<Izdavac> _izdavaci;
+
+    // ID izabranog izdavaca, 0 ako knjiga nema izdavaca
+    public int IzabraniIzdavacId { get; private set; }
+
+    public DodajKnjiguWindow(List<Izdavac> izdavaci)
     {
         InitializeComponent();
+        _izdavaci = izdavaci;
+        PopuniIzdavace();
         ValidateForm(null, null!);
+    }
+
+    // Prva stavka je "nema izdavaca", a posle nje idu nazivi svih izdavaca
+    private void PopuniIzdavace()
+    {
+        cmbIzdavac.Items.Add("(nema izdavača)");
+        foreach (Izdavac izdavac in _izdavaci)
+        {
+            cmbIzdavac.Items.Add(izdavac.Naziv);
+        }
+        cmbIzdavac.SelectedIndex = 0;
     }
 
     private void ValidateForm(object? sender, TextChangedEventArgs e)
@@ -54,6 +74,13 @@ public partial class DodajKnjiguWindow : Window
             Cena = cena,
             BrojStrana = strane
         };
+
+        // stavka 0 je "nema izdavaca", pa je izdavac na mestu i u listi _izdavaci na mestu i - 1
+        IzabraniIzdavacId = 0;
+        if (cmbIzdavac.SelectedIndex > 0)
+        {
+            IzabraniIzdavacId = _izdavaci[cmbIzdavac.SelectedIndex - 1].Id;
+        }
 
         DialogResult = true;
         Close();
