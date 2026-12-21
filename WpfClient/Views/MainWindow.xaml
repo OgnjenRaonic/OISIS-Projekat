@@ -96,15 +96,16 @@
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar>
                 <Button x:Name="btnAdd" ToolTip="Dodaj novi entitet (Ctrl+N)" Click="ToolbarAdd_Click">
-                    <TextBlock Text="+" FontWeight="Bold"/>
+                    <Image Source="/Icons/add.png" Width="20" Height="20" />
                 </Button>
                 <Button x:Name="btnEdit" ToolTip="Izmeni selektovani entitet (Ctrl+E)" Click="ToolbarEdit_Click">
-                    <TextBlock Text="Edit"/>
+                    <Image Source="/Icons/edit.png" Width="20" Height="20" />
                 </Button>
                 <Button x:Name="btnDelete" ToolTip="Obriši selektovani entitet (Ctrl+Del)" Click="ToolbarDelete_Click">
-                    <TextBlock Text="Del"/>
+                    <Image Source="/Icons/delete.png" Width="20" Height="20" />
                 </Button>
                 <Separator/>
+                <Image Source="/Icons/search.png" Width="20" Height="20" />
                 <TextBox x:Name="txtSearch"
                          Width="200"
                          VerticalAlignment="Center"
@@ -112,7 +113,6 @@
                          KeyDown="TxtSearch_KeyDown"
                          TextChanged="txtSearch_TextChanged"/>
                 <Button x:Name="btnSearch" ToolTip="Pretraži" Click="ToolbarSearch_Click">
-                    <TextBlock Text="Search"/>
                 </Button>
             </ToolBar>
         </ToolBarTray>
