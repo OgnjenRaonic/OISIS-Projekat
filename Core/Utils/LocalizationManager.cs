@@ -74,6 +74,8 @@ public static class LocalizationManager
         ["SelectAuthorWarning"] = ("Prvo označite autora za brisanje.", "Please select an author to delete first."),
         ["SelectBookWarning"] = ("Prvo označite knjigu za brisanje.", "Please select a book to delete first."),
         ["SelectVisitorWarning"] = ("Prvo označite posetioca u tabeli.", "Please select a visitor in the table first."),
+        ["DeleteVisitorTitle"] = ("Brisanje posetioca", "Delete Visitor"),
+        ["DeleteVisitorConfirm"] = ("Da li ste sigurni da želite da obrišete posetioca \"{0}\"?\nBiće obrisane i sve njegove kupovine.", "Are you sure you want to delete visitor \"{0}\"?\nAll of their purchases will be deleted too."),
         ["SavedMessage"] = ("Stanje sačuvano.", "State saved."),
         ["AboutMessage"] = ("Sajam knjiga v1.0\nOISISI Projekat", "Book Fair v1.0\nOISISI Project")
     };

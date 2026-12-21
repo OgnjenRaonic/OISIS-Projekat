@@ -399,10 +399,14 @@ public partial class MainWindow : Window
         _autorService.Update(autor);
     }
 
-    // --- BRISANJE (#brisanje_autora, #brisanje_knjige) ---
+    // --- BRISANJE (#brisanje_posetioca, #brisanje_autora, #brisanje_knjige) ---
     private void ToolbarDelete_Click(object sender, RoutedEventArgs e)
     {
-        if (mainTabControl.SelectedItem == tabAutori)
+        if (mainTabControl.SelectedItem == tabPosetioci)
+        {
+            ObrisiPosetioca();
+        }
+        else if (mainTabControl.SelectedItem == tabAutori)
         {
             DeleteSelectedAutor();
         }

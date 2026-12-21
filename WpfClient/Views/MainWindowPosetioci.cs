@@ -134,6 +134,33 @@ public partial class MainWindow
         }
     }
 
+    // ===================== #brisanje_posetioca =====================
+
+    private void ObrisiPosetioca()
+    {
+        Posetilac? posetilac = dgPosetioci.SelectedItem as Posetilac;
+        if (posetilac == null)
+        {
+            MessageBox.Show(this, LocalizationManager.Get("SelectVisitorWarning"), LocalizationManager.Get("DeleteVisitorTitle"),
+                            MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        // pitamo korisnika da potvrdi brisanje (Da / Ne)
+        string imePrezime = posetilac.Ime + " " + posetilac.Prezime;
+        MessageBoxResult odgovor = MessageBox.Show(this,
+                                                   LocalizationManager.Get("DeleteVisitorConfirm", imePrezime),
+                                                   LocalizationManager.Get("DeleteVisitorTitle"),
+                                                   MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+        if (odgovor == MessageBoxResult.Yes)
+        {
+            // servis brise i sve kupovine tog posetioca
+            _posetilacService.Delete(posetilac.Id);
+            PrikaziPosetioce();
+        }
+    }
+
     // Prevodi zaglavlja kolona u tabeli posetilaca (#lokalizacija)
     private void PrevediTabeluPosetilaca()
     {
